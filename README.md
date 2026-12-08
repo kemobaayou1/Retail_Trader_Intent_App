@@ -4,7 +4,9 @@
 
 I built this Streamlit app to identify trading intentions in short English Reddit-style finance posts. It predicts Buy / Increase, Sell / Decrease / Short, Hold, or No Clear Trade Intent. Slang and context matter: optimism about a company does not always imply a decision to buy.
 
-This package is prepared for local use and Streamlit Community Cloud. A public app link will be added after deployment; the app is not claimed to be deployed yet.
+Try the live application: **https://retailtraderintent.streamlit.app/**
+
+The app is deployed on Streamlit Community Cloud and can be opened in a browser without signing in. It uses the same fitted model as the local version.
 
 ## Usage
 
@@ -46,7 +48,7 @@ These are actual model predictions, not hardcoded answers. The mistakes are usef
 
 The input goes to the Streamlit server, which checks it and passes it through the saved scikit-learn pipeline. TF-IDF turns words and two-word phrases into numeric features. Logistic Regression generates a score for each class. The highest-scoring class becomes the prediction. Streamlit caches the trusted model so it is not reloaded for every interaction. No posts are intentionally written to disk and no external LLM is called. Hosting infrastructure may keep operational logs; avoid private input.
 
-I selected Subas Subedi's TF-IDF + balanced Logistic Regression after reproducing all 52 predictions in submission 58861740. Full-test macro F1 is 0.4402, compared with 0.4810 for the strongest available participant LLM and 0.2526 for my baseline. The local pipeline is approximately 58 KB and needs no inference API. Earlier local CPU calls took a median of about 0.274 ms, excluding web overhead. Deployed performance must still be measured.
+I selected Subas Subedi's TF-IDF + balanced Logistic Regression after reproducing all 52 predictions in submission 58861740. Full-test macro F1 is 0.4402, compared with 0.4810 for the strongest available participant LLM and 0.2526 for my baseline. The local pipeline is approximately 58 KB and needs no inference API. Earlier local CPU calls took a median of about 0.274 ms, excluding web overhead. A live deployed prediction displayed 1.33 ms of server model time. This was one observation, not an average, and excludes network delay, page rendering, and cold starts. A full deployed latency benchmark has not been completed.
 
 - [Dataset card](docs/DATASET_CARD.md)
 - [Model card](docs/MODEL_CARD.md)
@@ -65,7 +67,9 @@ I selected Subas Subedi's TF-IDF + balanced Logistic Regression after reproducin
 - `docs/`: dataset/model cards and approach selection.
 - `results/`: scores and measurements.
 
-### Deploy to Streamlit Community Cloud
+### Deployment and maintenance
+
+The current deployment is available at https://retailtraderintent.streamlit.app/. To reproduce the deployment:
 
 1. Upload the contents of this folder to a GitHub repository, preserving the `models/`, `docs/`, `results/`, and `.streamlit/` folders. Do not upload `.venv314`, secrets, API credentials, or unrelated notebooks.
 2. Sign in at https://share.streamlit.io and connect the GitHub repository.
@@ -73,9 +77,15 @@ I selected Subas Subedi's TF-IDF + balanced Logistic Regression after reproducin
 4. In advanced settings, choose Python 3.14 if available. The pinned numerical packages also support Python 3.12, which was used for the original reproduction, if that is the available cloud runtime.
 5. Deploy and wait for dependency installation and model loading.
 6. Test the public link, examples, empty input, and long input from a separate browser session. Record deployed timing and any cold-start delay.
-7. Add the public URL to this README and keep the app accessible from the presentation through at least 48 hours afterward. Free hosting may sleep when inactive; open and check it before the presentation.
+7. Keep the app accessible from the presentation through at least 48 hours afterward. Free hosting may sleep when inactive; open and check it before the presentation.
 
 No Dockerfile or Google Cloud account is needed for this hosting option.
+
+## Live deployment checks
+
+I checked the public app in a separate browser session. It opened without authentication. The buying example returned Buy / Increase with a model confidence score of 40.9%. The empty-input check displayed a helpful message, and a 501-word input was rejected without a crash. All four class scores were visible.
+
+The confidence is not measured accuracy. The deployed model still makes the mistakes shown in the examples above. Local functional checks and prediction reproduction do not establish performance on every possible user input.
 
 ## Contributions
 
