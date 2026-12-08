@@ -1,0 +1,15 @@
+{
+  "validation_macro_f1": 0.31857416879795397,
+  "validation_accuracy": 0.5490196078431373,
+  "predictions_matching_submission": 52,
+  "test_posts": 52,
+  "full_test_macro_f1": 0.4402173913043478,
+  "full_test_accuracy": 0.5769230769230769,
+  "compressed_model_bytes": 58297,
+  "single_post_predict_proba_median_ms": 0.27393000004849455,
+  "single_post_predict_proba_p95_ms": 0.3715895499340149,
+  "timing_note": "520 sequential CPU calls after 30 warmups; includes vectorization and probabilities; local environment, not deployed latency",
+  "sklearn_version": "1.8.0",
+  "python_version": "3.12.16",
+  "cpu": "x86_64"
+}

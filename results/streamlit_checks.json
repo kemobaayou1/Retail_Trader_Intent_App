@@ -1,0 +1,8 @@
+{
+  "streamlit_version": "1.68.0",
+  "tests_passed": 6,
+  "test_predictions_matching_submission": 52,
+  "n_test": 52,
+  "visual_browser_review": "pending",
+  "public_deployment": "pending"
+}
